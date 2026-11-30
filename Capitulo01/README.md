@@ -38,7 +38,7 @@ flowchart LR
 Arquitectura del caso que se construye en esta práctica:
 
 ```mermaid
-flowchart LR
+flowchart TD
     U["Usuario de operaciones"] -->|"conversación"| A["Agente Operaciones Nexa<br/>orquestación estándar"]
     A --> T1["Tema: Consultar solicitudes"] --> F1[["Agent flow<br/>Consultar solicitudes"]] --> SP[("Lista SharePoint<br/>Solicitudes_INICIALES")]
     A --> T2["Tema: Consultar procedimiento"] --> F2[["Agent flow<br/>Buscar en Confluence"]] --> CF[("Confluence<br/>espacio NEXAOPS")]
