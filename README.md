@@ -10,16 +10,6 @@ Te damos la bienvenida a la **plataforma de laboratorios** del curso **Desarroll
 
 Las tres prácticas construyen un mismo caso empresarial para la empresa ficticia **Nexa Servicios Industriales**: un agente de Copilot Studio integrado con SharePoint, Jira y Confluence; un flujo de agente con reconocimiento de texto (OCR) para órdenes de servicio; y una interfaz HTML que visualiza los resultados. Cada práctica parte del resultado de la anterior, por lo que deben realizarse en orden. Antes de comenzar, revisa la [Guía de configuración del entorno](SETUP_GUIDE.md).
 
-```mermaid
-flowchart LR
-    P1["Práctica 1<br/>Agente autónomo<br/>SharePoint · Jira · Confluence"] --> P2["Práctica 2<br/>Flujo de agente con OCR"]
-    P2 --> P3["Práctica 3<br/>Interfaz HTML"]
-    L[("Lista compartida<br/>de SharePoint")]
-    P1 --- L
-    P2 --- L
-    P3 --- L
-    style L fill:#e6f4ea,stroke:#1e7b34
-```
 
 ## Lista de laboratorios
 
