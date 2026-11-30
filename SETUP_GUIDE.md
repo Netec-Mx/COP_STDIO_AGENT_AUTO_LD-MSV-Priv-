@@ -124,7 +124,7 @@ Las credenciales y los tokens de API de Jira/Confluence se configuran solo en la
 | Confluence Cloud | https://[SITIO].atlassian.net/wiki | Procedimientos |
 | Microsoft Graph | https://graph.microsoft.com | Interfaz HTML |
 | Inicio de sesión de Microsoft | https://login.microsoftonline.com | MSAL |
-| CDN de MSAL | https://alcdn.msauth.net | Librería MSAL Browser 2.38.3 |
+| CDN de MSAL | https://cdn.jsdelivr.net | Librería MSAL Browser 2.38.3 |
 
 # Validación del Entorno
 
