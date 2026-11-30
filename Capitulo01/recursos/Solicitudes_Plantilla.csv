@@ -1,0 +1,6 @@
+﻿Title,Cliente,Prioridad,Estado,Origen,ClaveJira,Folio,Monto
+Caída del portal de clientes,Distribuidora Andina S.A.,Alta,Escalado,Manual,SOP-101,,
+Alta de usuarios en ERP,Grupo Logístico Delta,Media,En atención,Manual,,,
+Cambio de contraseña de correo,Hospital San Rafael,Baja,Cerrado,Manual,,,
+Lentitud en red del almacén norte,Grupo Logístico Delta,Media,Nuevo,Manual,,,
+Respaldo fallido del servidor de archivos,Hospital San Rafael,Alta,Nuevo,Manual,,,

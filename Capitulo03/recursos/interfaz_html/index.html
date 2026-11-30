@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexa · Tablero de operaciones</title>
+<style>
+  :root { --azul:#1f4e79; --fondo:#f4f6f9; --borde:#d9dee6; --alta:#c0392b; --media:#d68910; --baja:#1e8449; --ocr:#6c3483; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--fondo); color:#1f2a44; }
+  header { background:var(--azul); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  header h1 { font-size:20px; margin:0; }
+  header small { opacity:.85; }
+  button { background:#fff; color:var(--azul); border:0; border-radius:6px; padding:8px 14px; font-weight:600; cursor:pointer; }
+  button.sec { background:transparent; color:#fff; border:1px solid #fff; }
+  main { padding:20px 24px; max-width:1200px; margin:0 auto; }
+  .estado { padding:10px 14px; border-radius:6px; background:#fff; border:1px solid var(--borde); margin-bottom:16px; }
+  .estado.error { border-color:var(--alta); color:var(--alta); }
+  .tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+  .tarjeta { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:14px; }
+  .tarjeta .n { font-size:28px; font-weight:700; }
+  .filtros { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .filtros select, .filtros input { padding:7px 10px; border:1px solid var(--borde); border-radius:6px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--borde); }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--borde); font-size:14px; }
+  th { background:#e8eef6; }
+  .chip { padding:2px 8px; border-radius:10px; color:#fff; font-size:12px; }
+  .Alta { background:var(--alta); } .Media { background:var(--media); } .Baja { background:var(--baja); }
+  tr.ocr td:first-child { border-left:4px solid var(--ocr); }
+  footer { text-align:center; font-size:12px; color:#667; padding:16px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Nexa Servicios Industriales · Tablero de operaciones</h1>
+  <small id="usuario">Sin sesión iniciada</small></div>
+  <div>
+    <button id="btnEntrar">Iniciar sesión</button>
+    <button id="btnActualizar" class="sec" disabled>Actualizar datos</button>
+    <button id="btnSalir" class="sec" disabled>Cerrar sesión</button>
+  </div>
+</header>
+<main>
+  <div id="estado" class="estado">Inicie sesión con su cuenta del curso para consultar la lista compartida de SharePoint.</div>
+  <section class="tarjetas">
+    <div class="tarjeta"><div>Total de registros</div><div class="n" id="kTotal">–</div></div>
+    <div class="tarjeta"><div>Prioridad alta</div><div class="n" id="kAlta">–</div></div>
+    <div class="tarjeta"><div>Escalados a Jira</div><div class="n" id="kJira">–</div></div>
+    <div class="tarjeta"><div>Procesados por OCR</div><div class="n" id="kOcr">–</div></div>
+  </section>
+  <section class="filtros">
+    <select id="fOrigen"><option value="">Todos los orígenes</option></select>
+    <select id="fPrioridad"><option value="">Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+    <input id="fTexto" placeholder="Buscar por asunto, cliente o folio">
+  </section>
+  <table>
+    <thead><tr><th>Asunto</th><th>Cliente</th><th>Prioridad</th><th>Estado</th><th>Origen</th><th>Clave Jira</th><th>Folio</th><th>Monto</th><th>Modificado</th></tr></thead>
+    <tbody id="filas"><tr><td colspan="9">Sin datos.</td></tr></tbody>
+  </table>
+</main>
+<footer>Datos leídos en tiempo real mediante Microsoft Graph con los permisos de la cuenta que inició sesión. Material ficticio del curso.</footer>
+
+<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+<script src="config.js"></script>
+<script>
+const C = window.NEXA_CONFIG;
+const ESCOPOS = ["Sites.Read.All"];
+const app = new msal.PublicClientApplication({
+  auth: { clientId: C.clientId, authority: "https://login.microsoftonline.com/" + C.tenantId, redirectUri: C.redirectUri },
+  cache: { cacheLocation: "sessionStorage" }
+});
+let registros = [];
+const $ = id => document.getElementById(id);
+
+function estado(msg, error) { $("estado").textContent = msg; $("estado").className = "estado" + (error ? " error" : ""); }
+
+async function token() {
+  const cuenta = app.getAllAccounts()[0];
+  try { return (await app.acquireTokenSilent({ scopes: ESCOPOS, account: cuenta })).accessToken; }
+  catch (e) { return (await app.acquireTokenPopup({ scopes: ESCOPOS })).accessToken; }
+}
+
+async function graph(ruta) {
+  const r = await fetch("https://graph.microsoft.com/v1.0" + ruta, { headers: { Authorization: "Bearer " + await token() } });
+  if (!r.ok) { const t = await r.text(); throw new Error(r.status + " " + t.slice(0, 180)); }
+  return r.json();
+}
+
+async function cargar() {
+  estado("Consultando SharePoint…");
+  try {
+    const sitio = await graph(`/sites/${C.sharePointHost}:${C.sitePath}`);
+    const datos = await graph(`/sites/${sitio.id}/lists/${encodeURIComponent(C.listName)}/items?expand=fields&$top=500`);
+    registros = datos.value.map(i => ({ ...i.fields, _mod: i.lastModifiedDateTime }));
+    llenarOrigenes(); pintar();
+    estado(`Lista "${C.listName}" consultada: ${registros.length} registros · ${new Date().toLocaleTimeString()}`);
+  } catch (e) {
+    estado("No fue posible consultar la lista: " + e.message, true);
+  }
+}
+
+function llenarOrigenes() {
+  const actual = $("fOrigen").value;
+  const valores = [...new Set(registros.map(r => r.Origen).filter(Boolean))].sort();
+  $("fOrigen").innerHTML = '<option value="">Todos los orígenes</option>' + valores.map(v => `<option>${esc(v)}</option>`).join("");
+  $("fOrigen").value = actual;
+}
+
+function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+
+function pintar() {
+  const o = $("fOrigen").value, p = $("fPrioridad").value, t = $("fTexto").value.toLowerCase();
+  const vista = registros.filter(r => (!o || r.Origen === o) && (!p || r.Prioridad === p) &&
+    (!t || [r.Title, r.Cliente, r.Folio].join(" ").toLowerCase().includes(t)));
+  $("kTotal").textContent = registros.length;
+  $("kAlta").textContent = registros.filter(r => r.Prioridad === "Alta").length;
+  $("kJira").textContent = registros.filter(r => r.ClaveJira).length;
+  $("kOcr").textContent = registros.filter(r => r.Origen === "OCR").length;
+  $("filas").innerHTML = vista.length ? vista.map(r => `<tr class="${r.Origen === "OCR" ? "ocr" : ""}">
+    <td>${esc(r.Title)}</td><td>${esc(r.Cliente)}</td>
+    <td>${r.Prioridad ? `<span class="chip ${esc(r.Prioridad)}">${esc(r.Prioridad)}</span>` : ""}</td>
+    <td>${esc(r.Estado)}</td><td>${esc(r.Origen)}</td><td>${esc(r.ClaveJira)}</td>
+    <td>${esc(r.Folio)}</td><td>${r.Monto != null && r.Monto !== "" ? Number(r.Monto).toLocaleString("es-MX", { style:"currency", currency:"MXN" }) : ""}</td>
+    <td>${new Date(r._mod).toLocaleString()}</td></tr>`).join("") : '<tr><td colspan="9">Sin registros para los filtros seleccionados.</td></tr>';
+}
+
+function sesion() {
+  const cuenta = app.getAllAccounts()[0];
+  $("usuario").textContent = cuenta ? "Sesión: " + cuenta.username : "Sin sesión iniciada";
+  $("btnEntrar").disabled = !!cuenta; $("btnActualizar").disabled = !cuenta; $("btnSalir").disabled = !cuenta;
+  if (cuenta) cargar();
+}
+
+$("btnEntrar").onclick = async () => {
+  try { await app.loginPopup({ scopes: ESCOPOS }); sesion(); }
+  catch (e) { estado("Inicio de sesión cancelado o rechazado: " + e.message, true); }
+};
+$("btnActualizar").onclick = cargar;
+$("btnSalir").onclick = () => app.logoutPopup().then(() => { registros = []; pintar(); sesion(); estado("Sesión cerrada."); });
+["fOrigen", "fPrioridad"].forEach(id => $(id).onchange = pintar);
+$("fTexto").oninput = pintar;
+if (C.clientId.startsWith("[")) estado("Configure config.js con los datos entregados por el instructor antes de iniciar sesión.", true);
+sesion();
+</script>
+</body>
+</html>
