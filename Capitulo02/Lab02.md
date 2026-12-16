@@ -173,3 +173,28 @@ Tu flujo debería tener un aspecto similar a este:
 
 Paso 36. Cambia el nombre al flujo por `Validador OCR`. Guárdalo y publícalo. 
 
+### Tarea 2. Integración del flujo OCR con el agente
+
+Paso 1. Regresa a la página del agente y agrega la herramienta flujo de trabajo con el nombre **Validator OCR**.
+
+Paso 2. Cambia a la pestaña **Probar**.
+
+Paso 3. Envía el siguiente prompt:
+
+```text
+Procesa la factura FAC-8921_ServiciosCloud.pdf que está en la carpeta 01_Documentos_Entrantes usando Validador OCR, valida si hay diferencia de monto frente al contrato CT-2026-014 y ejecuta el flujo correspondiente.
+```
+
+Paso 4. Debería ejecutarse el flujo a través de la herramienta **Validador OCR**.
+
+![LabImage](../images/Screenshot_12.png)
+
+Paso 5. Abre tu aplicación de Microsoft Teams en el navegador o escritorio. En algunos instantes debería llegar un chat solicitando la aprobación.
+
+![LabImage](../images/Screenshot_13.png)
+
+Paso 5. Verifica la respuesta en Teams.
+
+Paso 6. Ingresa a Jira y verifica que el ticket **KAN-2** haya sido modificado con la discrepancia.
+
+¡Felicitaciones! 🎉🎊🥳 Terminaste el laboratorio.
