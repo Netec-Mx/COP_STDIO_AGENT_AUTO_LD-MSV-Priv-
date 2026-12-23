@@ -45,6 +45,7 @@ Paso 3. Dentro de Copilot Studio (`copilotstudio.microsoft.com`) agrega una nuev
 Paso 4. Selecciona **+ Add** en Añadir una herramienta y selecciona Workflow.
 
 Paso 5. En el nodo **When an agent calls the flow**, haz clic en **+ Add an input** y crea los campos que el agente le pasará al flujo:
+
 - FileName (Texto): nombre del archivo: `Factura Electrónica FAC-8921 - Servicios Cloud & Soporte Andina S.A.S..pdf`.
 - FolderPath (Texto): ruta de origen: `01_Documentos_Entrantes`.
 
@@ -92,7 +93,8 @@ Paso 18. En título agrega: `Sobrecosto en [Invoice_number]`.
 
 > ⚠️ Reemplaza [Invoice_number] por el valor dinámico.
 
-Paso 19. En el mensaje agrega: 
+Paso 19. En el mensaje agrega:
+
 ```text
 Se detectó una discrepancia de monto en la factura [Invoice_number] del proveedor [Issuer_name]. Subtotal facturado: [Subtotal]. Diferencia frente al contrato CT-2026-014: [DiferenciaMonto]. ¿Apruebas el bloqueo en Observados y el escalamiento en Jira según las políticas de ANS?`
 ```
@@ -137,7 +139,7 @@ Paso 30. Haz clic en los tres puntos del costado superior derecho **...** y sele
 
 > 📝 El agente que invoca el workflow deja de esperar una respuesta síncrona tras 2 minutos, pero el nodo Human review (una aprobación humana) puede tardar más de 2 minutos en ser respondido. Por lo cual configuramos más opción de respuestas asíncronas. 
 
-﻿Paso 31. Ahora ve a la rama Else de tu primera condición para completar cuando no hay sobrecosto. Agrega **SharePoint - Move file**, y configúralo de la siguiente manera:
+Paso 31. Ahora ve a la rama Else de tu primera condición para completar cuando no hay sobrecosto. Agrega **SharePoint - Move file**, y configúralo de la siguiente manera:
 
 * **Current site address:** Sitio de Sharepoint del laboratorio
 * **File to move:** La factura pdf que está en /01_Documentos_Entrantes
@@ -161,6 +163,7 @@ Paso 35. En este caso también haz clic en los tres puntos del costado superior 
 > **Cómo queda la regla completa:**
 > 
 > **Condición (If):** DiferenciaMonto Is greater than 0
+>
 > * **Qué significa:** Si el subtotal de la factura supera el valor contractual (DiferenciaMonto será 5700000 con FAC-8921_ServiciosCloud.pdf), entra por la rama If (discrepancia detectada: Human review -> mover a 03_Observados_Revision_Manual -> registrar en Jira).
 > 
 > **Rama alternativa (Else):** Se crea automáticamente para cuando no se cumple la condición (DiferenciaMonto <= 0).

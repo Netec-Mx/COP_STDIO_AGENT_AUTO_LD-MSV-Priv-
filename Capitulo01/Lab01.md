@@ -95,6 +95,7 @@ Paso 13. Crea una segunda página con el título `Acuerdos de Nivel de Servicio 
 Establecer los tiempos máximos de respuesta, validación documental y resolución de incidencias operativas y de proveedores en Fondo Horizonte, así como las reglas obligatorias de escalamiento cuando un entregable, factura o proceso normativo se encuentre bloqueado u observado. Esta política aplica a los equipos internos de Operaciones, Tecnología, Riesgo y PMO, y a todos los aliados BPO y proveedores tecnológicos externos.
 
 ### 2. Matriz de Acuerdos de Nivel de Servicio (ANS)
+
 | Nivel de Prioridad | Tipo de Caso / Documentación | Tiempo Máximo de Primera Respuesta | Tiempo Máximo de Resolución / Subsanación |
 | :--- | :--- | :--- | :--- |
 | **Crítica** | Facturas retenidas por discrepancias de monto, fallas en entornos productivos o hallazgos regulatorios urgentes. | 2 horas hábiles | 8 horas hábiles |
@@ -135,9 +136,11 @@ Cuando un ticket en Jira permanezca en estado Bloqueado o supere el 75 % del tie
 * Ningún proveedor puede iniciar o continuar operaciones sin el visto bueno formal de Seguridad de la Información.
 
 ### 5. Trazabilidad y Cierre de Incidencias
+
 - Toda gestión realizada sobre un bloqueo debe quedar documentada en los comentarios del ticket correspondiente en Jira, indicando fecha, responsable y evidencia adjunta en SharePoint.
 
 - Para cerrar un ticket de prioridad Crítica o Alta, es obligatorio verificar que el documento corregido se encuentre cargado en la biblioteca oficial de SharePoint y que la validación haya sido aprobada por el área correspondiente.
+
 ---
 
 El documento debería tener este aspecto:
@@ -209,6 +212,7 @@ Paso 3. Configura los datos principales del agente:
 - **Nombre:** Agente Gobernanza y Entrega - Fondo Horizonte
 
 - **Instrucciones:**
+
 ```text
 Eres el Agente de Gobernanza y Entrega de Fondo Horizonte. Tu función es apoyar a los equipos de Operaciones, Tecnología, Riesgo, Cumplimiento y PMO en la consulta, validación y seguimiento de contratos, anexos técnicos, entregables, incidencias y políticas operativas.
 
