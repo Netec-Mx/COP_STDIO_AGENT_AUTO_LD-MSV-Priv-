@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondo Horizonte — Seguimiento_Entregables (SharePoint)</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --blocked-bg: #fee2e2;
+      --blocked-text: #991b1b;
+      --approved-bg: #dcfce7;
+      --approved-text: #166534;
+      --observed-bg: #fef3c7;
+      --observed-text: #92400e;
+      --pending-bg: #e0f2fe;
+      --pending-text: #075985;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .status-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 2fr 1fr auto auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+    }
+
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    td.monto {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    td.obs {
+      max-width: 360px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-tipo {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .badge-estado.bloqueado {
+      background: var(--blocked-bg);
+      color: var(--blocked-text);
+    }
+
+    .badge-estado.aprobado {
+      background: var(--approved-bg);
+      color: var(--approved-text);
+    }
+
+    .badge-estado.observado {
+      background: var(--observed-bg);
+      color: var(--observed-text);
+    }
+
+    .badge-estado.pendiente {
+      background: var(--pending-bg);
+      color: var(--pending-text);
+    }
+
+    .empty {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Fondo Horizonte — Seguimiento_Entregables</h1>
+        <p>Visualización dinámica de datos persistidos en SharePoint y resultados documentales</p>
+      </div>
+      <div class="status-bar" id="statusBar">Mostrando referencia de lista (5 registros)</div>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label for="endpointUrl">URL segura del flujo (Endpoint HTTP)</label>
+        <input
+          id="endpointUrl"
+          type="url"
+          placeholder="Pega aquí la URL de tu flujo conectado a Seguimiento_Entregables..."
+        />
+      </div>
+
+      <div class="field">
+        <label for="estadoFilter">Filtrar por Estado</label>
+        <select id="estadoFilter">
+          <option value="ALL">Todos los estados</option>
+          <option value="Bloqueado">Bloqueado</option>
+          <option value="Observado">Observado</option>
+          <option value="Aprobado">Aprobado</option>
+          <option value="Pendiente OCR">Pendiente OCR</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" id="btnLoad" type="button">Consultar flujo</button>
+      <button class="btn-secondary" id="btnDemo" type="button">Cargar datos lista</button>
+    </section>
+
+    <section class="controls" style="grid-template-columns: 1fr; margin-top: -6px;">
+      <div class="field">
+        <label for="searchInput">Buscar por Título, Proveedor, TipoDocumento, TicketJira u Observaciones</label>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Ej. FAC-8921, KAN-2, KAN-3, KAN-5, KAN-7, BPO Andes, Contrato..."
+        />
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Proveedor</th>
+              <th>TipoDocumento</th>
+              <th>Monto</th>
+              <th>Estado</th>
+              <th>TicketJira</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_FLOW_URL = "";
+
+    const SAMPLE_ITEMS = [
+      {
+        Título: "Factura #FAC-8921 – Servicios Cloud & Soporte Andina",
+        Proveedor: "Servicios Cloud & Soporte Andina S.A.S.",
+        TipoDocumento: "Factura",
+        Monto: 54200000,
+        Estado: "Bloqueado",
+        TicketJira: "KAN-2",
+        Observaciones:
+          "Valor facturado supera el monto fijo mensual aprobado en contrato CT-2026-014 ($48.500.000 COP + IVA) y presenta sello ilegible en acta de recibo."
+      },
+      {
+        Título: "Anexo Seguridad Información – ANX-SEG-001",
+        Proveedor: "BPO Andes Gestión Documental S.A.S.",
+        TipoDocumento: "Anexo Seguridad",
+        Monto: 0,
+        Estado: "Aprobado",
+        TicketJira: "KAN-1",
+        Observaciones:
+          "Validado cumplimiento de ISO 27001, cifrado AES-256 y cláusulas Ley 1581."
+      },
+      {
+        Título: "Lote Traslados y Afiliaciones – Corte Semanal",
+        Proveedor: "BPO Andes Gestión Documental S.A.S.",
+        TipoDocumento: "Soporte Afiliación",
+        Monto: 12800000,
+        Estado: "Observado",
+        TicketJira: "KAN-3",
+        Observaciones:
+          "14 formularios de afiliación con páginas faltantes y baja resolución en lectura OCR; pendiente subsanación por parte del proveedor."
+      },
+      {
+        Título: "Contrato Marco Auditoría Externa – CM-2026-019",
+        Proveedor: "Firma Auditora Externa & Riesgo S.A.S.",
+        TipoDocumento: "Contrato",
+        Monto: 36000000,
+        Estado: "Bloqueado",
+        TicketJira: "KAN-5",
+        Observaciones:
+          "Próximo a vencer en 10 días hábiles; falta visto bueno de Riesgo Operativo y carga del Certificado de Existencia actualizado (< 30 días)."
+      },
+      {
+        Título: "Acta de Entrega ACT-PMO-2026-039 – Módulo Validación",
+        Proveedor: "Soluciones Digitales FinTech Colombia S.A.S.",
+        TipoDocumento: "Acta Entrega",
+        Monto: 72000000,
+        Estado: "Pendiente OCR",
+        TicketJira: "KAN-7",
+        Observaciones:
+          "Entregable Hito 3 (OC-2026-9044) radicado para verificación final de alcance funcional y cierre de hito en PMO."
+      }
+    ];
+
+    let allRecords = [...SAMPLE_ITEMS];
+
+    const endpointInput = document.getElementById("endpointUrl");
+    const estadoFilter = document.getElementById("estadoFilter");
+    const searchInput = document.getElementById("searchInput");
+    const btnLoad = document.getElementById("btnLoad");
+    const btnDemo = document.getElementById("btnDemo");
+    const tableBody = document.getElementById("tableBody");
+    const statusBar = document.getElementById("statusBar");
+
+    endpointInput.value = DEFAULT_FLOW_URL;
+
+    function formatCOP(val) {
+      const num = typeof val === "number"
+        ? val
+        : Number(String(val ?? 0).replace(/[^\d,-]/g, "").replace(",", "."));
+      if (Number.isNaN(num)) return String(val ?? "$ 0,00");
+      return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(num);
+    }
+
+    function normalizeRecord(item) {
+      return {
+        Título: item["Título"] ?? item.Title ?? "",
+        Proveedor: item.Proveedor ?? "",
+        TipoDocumento: item.TipoDocumento ?? "",
+        Monto: item.Monto ?? 0,
+        Estado: item.Estado ?? "",
+        TicketJira: item.TicketJira ?? "",
+        Observaciones: item.Observaciones ?? ""
+      };
+    }
+
+    function getEstadoClass(estado) {
+      const e = String(estado ?? "").toLowerCase();
+      if (e.includes("bloque")) return "bloqueado";
+      if (e.includes("observ")) return "observado";
+      if (e.includes("pend")) return "pendiente";
+      return "aprobado";
+    }
+
+    function renderTable() {
+      const term = searchInput.value.trim().toLowerCase();
+      const estado = estadoFilter.value;
+
+      const filtered = allRecords.filter((row) => {
+        const matchesEstado = estado === "ALL" || row.Estado === estado;
+        const haystack = [
+          row.Título,
+          row.Proveedor,
+          row.TipoDocumento,
+          row.TicketJira,
+          row.Observaciones
+        ]
+          .join(" ")
+          .toLowerCase();
+        const matchesTerm = !term || haystack.includes(term);
+        return matchesEstado && matchesTerm;
+      });
+
+      if (!filtered.length) {
+        tableBody.innerHTML = `<tr><td colspan="7" class="empty">No hay registros que coincidan con el filtro.</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = filtered
+        .map((row) => {
+          const estadoClass = getEstadoClass(row.Estado);
+          return `
+            <tr>
+              <td>${escapeHtml(row.Título)}</td>
+              <td>${escapeHtml(row.Proveedor)}</td>
+              <td><span class="badge badge-tipo">${escapeHtml(row.TipoDocumento)}</span></td>
+              <td class="monto">${escapeHtml(formatCOP(row.Monto))}</td>
+              <td><span class="badge badge-estado ${estadoClass}">${escapeHtml(row.Estado)}</span></td>
+              <td>${escapeHtml(row.TicketJira)}</td>
+              <td class="obs">${escapeHtml(row.Observaciones)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    async function fetchFromFlow() {
+      const url = endpointInput.value.trim();
+      if (!url) {
+        statusBar.textContent = "Ingresa la URL segura del flujo o usa 'Cargar datos lista'.";
+        return;
+      }
+
+      statusBar.textContent = "Consultando flujo conectado a Seguimiento_Entregables...";
+      try {
+        const res = await fetch(url, { method: "GET" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (data.value ?? data.items ?? []);
+        allRecords = rows.map(normalizeRecord);
+        renderTable();
+        statusBar.textContent = `Actualizado desde SharePoint (${allRecords.length} registros)`;
+      } catch (err) {
+        statusBar.textContent = `Error al consultar el flujo: ${err.message}`;
+      }
+    }
+
+    btnLoad.addEventListener("click", fetchFromFlow);
+    btnDemo.addEventListener("click", () => {
+      allRecords = [...SAMPLE_ITEMS];
+      renderTable();
+      statusBar.textContent = `Mostrando referencia de lista (${allRecords.length} registros)`;
+    });
+    estadoFilter.addEventListener("change", renderTable);
+    searchInput.addEventListener("input", renderTable);
+
+    renderTable();
+  </script>
+</body>
+</html>
