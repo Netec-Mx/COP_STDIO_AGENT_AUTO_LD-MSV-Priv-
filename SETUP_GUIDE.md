@@ -5,175 +5,202 @@
 | Control documental | Información |
 |---|---|
 | Clave del curso | COP_STDIO_AGENT_AUTO_LD MSV (Priv) |
-| Versión del documento | 0.1 |
+| Versión del documento | 0.2 |
 | Estado | BORRADOR |
 | Instructor responsable | [NOMBRE] |
-| Fecha de elaboración | 2026-11-30 |
+| Fecha de elaboración | 2026-12-23 |
 | Fecha de última validación | [AAAA-MM-DD] |
 | Repositorio de laboratorios | https://github.com/Netec-Mx/COP_STDIO_AGENT_AUTO_LD-MSV-Priv- |
-| Alcance revisado | 3 prácticas (240 minutos, 100 % práctica), README principal y este documento |
-| Modalidad del entorno | WEB: Microsoft 365, Power Platform, Jira Cloud y Confluence Cloud; equipo local para la interfaz HTML |
+| Alcance revisado | [Práctica 1](Capitulo01/Lab01.md), [Práctica 2](Capitulo02/Lab02.md) y [Práctica 3](Capitulo03/Lab03.md) (240 minutos, 100 % práctica) |
+| Modalidad del entorno | WEB: Microsoft 365, Copilot Studio, Jira Cloud y Confluence Cloud |
 
-> **Instrucciones para el instructor — eliminar antes de entregar:** completar los campos entre corchetes y validar con una cuenta equivalente a la del participante las comprobaciones de la sección *Validación del Entorno*. No registrar contraseñas, tokens de API ni secretos en este documento.
+> **Instrucciones para el instructor — eliminar antes de entregar:** completar los campos entre corchetes y ejecutar las comprobaciones de la sección *Validación del Entorno* con una cuenta equivalente a la del participante. No registrar contraseñas, tokens de API ni secretos en este documento.
 
 # Objetivo
 
-Contar, para cada participante, con acceso a un entorno de Power Platform con Copilot Studio, agent flows y AI Builder; a un sitio de SharePoint del caso **Nexa Servicios Industriales**; a un proyecto de Jira y un espacio de Confluence con contenido precargado; a conexiones de Jira y Confluence utilizables desde los flujos; y a un registro de aplicación de Microsoft Entra ID para la interfaz HTML. El entorno está listo cuando el participante puede crear un agente con **Build with standard orchestration**, ejecutar un agent flow con SharePoint, Jira, Confluence y AI Builder, y leer la lista desde la interfaz HTML.
+Preparar lo que cada participante necesita para realizar las tres prácticas del caso **Fondo Horizonte**: acceso a Copilot Studio, un sitio de SharePoint, Microsoft Teams y una cuenta de Atlassian con Jira y Confluence.
+
+El entorno está listo cuando el participante puede crear un agente y un flujo de trabajo (*Workflow*) en Copilot Studio, conectarlos con SharePoint, Jira y Confluence, y recibir una solicitud de aprobación en Teams.
+
+La preparación **no** incluye crear los tickets, las páginas de Confluence, la lista, las carpetas, el agente ni los flujos: los construye el participante durante las prácticas.
 
 # Requisitos de Hardware
 
 | Recurso | Mínimo requerido | Recomendado | Observaciones |
 |---|---|---|---|
-| Procesador | Doble núcleo, 64 bits | Cuatro núcleos | El trabajo principal se realiza en el navegador |
-| Memoria RAM | 8 GB | 16 GB | Varias pestañas de Copilot Studio y Power Automate |
-| Espacio libre | 2 GB | 5 GB | Archivos de práctica y Python o Visual Studio Code |
+| Procesador | Doble núcleo, 64 bits | Cuatro núcleos | Todo el trabajo se realiza en el navegador |
+| Memoria RAM | 8 GB | 16 GB | Varias pestañas abiertas: Copilot Studio, SharePoint, Jira, Confluence y Teams |
+| Espacio libre | 1 GB | 2 GB | Documentos de las prácticas |
 | Pantalla | 1366 × 768 | 1920 × 1080 o dos monitores | El diseñador de flujos requiere espacio horizontal |
 | Conectividad | 10 Mbps estables | 20 Mbps | Servicios en la nube durante 4 horas |
 
 # Sistemas Operativos Compatibles
 
-| Sistema operativo | Edición y versión | Arquitectura | Condición de soporte o validación |
-|---|---|---|---|
-| Windows | 10 o 11 con soporte vigente | x64 | Plataforma de referencia del curso |
-| macOS | Versiones con soporte vigente | x64 / ARM | Compatible según fabricante |
+| Sistema operativo | Edición y versión | Condición |
+|---|---|---|
+| Windows | 10 u 11 con soporte vigente | Plataforma de referencia del curso |
+| macOS | Versiones con soporte vigente | Compatible con Edge o Chrome actualizados |
 
 # Software Requerido
 
-| Componente | Edición y versión requerida | Obligatorio u opcional | Fuente oficial |
+| Componente | Versión requerida | Obligatorio u opcional | Uso |
 |---|---|---|---|
-| Microsoft Edge o Google Chrome | Versión actual, con ventanas emergentes permitidas para `localhost` y `login.microsoftonline.com` | Obligatorio | https://www.microsoft.com/es-es/edge |
-| Microsoft Copilot Studio | Servicio administrado | Obligatorio | https://copilotstudio.microsoft.com |
-| Power Automate | Servicio administrado | Obligatorio | https://make.powerautomate.com |
-| Python 3 | 3.10 o superior (para `python -m http.server`) | Obligatorio si no se usa Live Server | https://www.python.org/downloads/ |
-| Visual Studio Code | Versión actual, con extensión Live Server opcional | Recomendado | https://code.visualstudio.com/ |
+| Microsoft Edge o Google Chrome | Versión actual, con ventanas emergentes permitidas | Obligatorio | Todos los servicios y la página `index.html` de la Práctica 3 |
+| Microsoft Teams | Web o escritorio | Obligatorio | Responder la revisión humana de la Práctica 2 |
+| Editor de texto (Bloc de notas o similar) | Cualquiera | Obligatorio | Guardar temporalmente el token de API de Atlassian |
+
+No se requiere instalar Python, Visual Studio Code ni un servidor web: `index.html` se abre con doble clic. Tampoco se necesita un registro de aplicación en Microsoft Entra ID.
 
 # Herramientas y Dependencias
 
 ## Licencias, cuentas y permisos
 
-| Recurso o servicio | Licencia o suscripción | Cuenta o rol requerido | Responsable de habilitación |
+| Recurso o servicio | Licencia o suscripción | Cuenta o rol del participante | Responsable de habilitación |
 |---|---|---|---|
-| Copilot Studio | Licencia de Copilot Studio (o de usuario) en el inquilino, con mensajes disponibles | Creador en el entorno | Netec / organización cliente |
-| Entorno de Power Platform `Nexa-Curso` | Entorno con Dataverse | Rol **Environment Maker** para cada participante | Administrador de Power Platform |
-| AI Builder | Capacidad (créditos) asignada al entorno `Nexa-Curso` | — | Administrador de Power Platform |
-| Conectores premium (Jira, Confluence) | Licencia de Power Automate o Copilot Studio que permita conectores premium | — | Netec / organización cliente |
-| SharePoint Online | Microsoft 365 | Miembro (edición) del sitio `NexaOperaciones` | Instructor |
-| Jira Cloud | Sitio de Jira del curso | Usuario con permiso de crear incidencias en el proyecto `SOP` | Instructor |
-| Confluence Cloud | Sitio de Confluence del curso | Lectura del espacio `NEXAOPS` | Instructor |
-| Microsoft Entra ID | Registro de aplicación SPA | Consentimiento de administrador para `Sites.Read.All` (delegado) | Administrador de Entra ID |
+| Microsoft 365 | Licencia con SharePoint Online y Teams | Cuenta laboral del curso, con MFA configurado | Netec / organización cliente |
+| Copilot Studio | Licencia que permita crear agentes y **publicar flujos de trabajo** | Creador en el entorno (**Environment Maker**) | Administrador de Power Platform |
+| Copilot Credits | Capacidad asignada al entorno. Los flujos consumen créditos en cada ejecución, incluidas las de prueba; sin créditos, las ejecuciones se bloquean | — | Administrador de Power Platform |
+| Conector de Jira | Conector **premium** | Cada participante crea su conexión: con token de API **no se puede compartir** | Netec / organización cliente |
+| Conector de Confluence | Conector estándar | Inicio de sesión con la cuenta de Atlassian | — |
+| SharePoint Online | Incluido en Microsoft 365 | Permiso para crear un sitio de grupo, o **propietario** de un sitio ya creado | Instructor |
+| Atlassian (Jira y Confluence) | Jira Cloud y prueba de Confluence de 14 días | Administrador de su propio sitio de Atlassian | Participante, con un correo corporativo |
 
-Las credenciales y los tokens de API de Jira/Confluence se configuran solo en las conexiones del entorno; no se entregan a los participantes ni se publican en el repositorio.
+> **Correo para Atlassian:** la Práctica 1 pide registrarse con un correo corporativo. El participante debe poder **recibir** mensajes en ese buzón para confirmar la cuenta.
 
 # Instalación y Configuración
 
-## 1. Entorno de Power Platform y Copilot Studio
+## 1. Copilot Studio y Power Platform
 
-1. Crear el entorno `Nexa-Curso` (con Dataverse) en la región del inquilino.
+1. Crear o seleccionar un entorno de capacitación con Dataverse, no productivo. Registrar su nombre: [NOMBRE DEL ENTORNO].
 2. Asignar a cada participante el rol **Environment Maker**.
-3. Asignar capacidad de AI Builder al entorno.
-4. Comprobar con una cuenta de participante que en **Crear > Otra forma de crear** aparece **Build with standard orchestration** (modalidad obligatoria del temario).
+3. Asignar Copilot Credits al entorno en el [centro de administración de Power Platform](https://admin.powerplatform.microsoft.com).
+4. Revisar las directivas de datos (DLP): SharePoint, Jira, Confluence y la revisión humana por Teams deben poder usarse juntos.
+5. Con una cuenta de participante, comprobar en [Copilot Studio](https://copilotstudio.microsoft.com) que se puede crear un agente y agregarle una herramienta de tipo **Workflow**.
+6. Comprobar que en el diseñador del flujo aparecen los bloques **Extract**, **Variable**, **If/Else** y **Human review**, y los conectores de SharePoint y Jira. Son indispensables para la Práctica 2.
 
 ## 2. SharePoint
 
-1. Crear el sitio de grupo `NexaOperaciones` y agregar a los participantes como miembros.
-2. Comprobar que los participantes pueden crear listas desde CSV y bibliotecas de documentos.
-3. Los participantes crean su propia lista `Solicitudes_[INICIALES]` a partir de [Solicitudes_Plantilla.csv](Capitulo01/recursos/Solicitudes_Plantilla.csv) y su biblioteca `Entrada_[INICIALES]`.
+1. Decidir quién crea el sitio de prácticas:
+   - **Opción A:** el participante crea su sitio de grupo durante la Práctica 1. Confirmar que el inquilino lo permite.
+   - **Opción B:** el instructor crea un sitio por participante (por ejemplo, `FondoHorizonte_[INICIALES]`) y lo asigna como propietario.
+2. Usar un sitio por participante. Las tres prácticas emplean siempre los mismos nombres de biblioteca y lista, por lo que se mezclarían en un sitio compartido.
+3. Comprobar que se pueden crear bibliotecas, carpetas y listas con columnas de tipo elección y moneda.
 
-## 3. Jira y Confluence
+## 3. Microsoft Teams
 
-1. En Jira Cloud, crear el proyecto `SOP` y anotar el tipo de incidencia disponible (por ejemplo, `Task`).
-2. En Confluence Cloud, crear el espacio **Nexa Operaciones** (clave `NEXAOPS`) con las páginas PRC-01, PRC-02 y PRC-03 de [Confluence_Base_Conocimiento.md](Capitulo01/recursos/Confluence_Base_Conocimiento.md).
-3. Generar un token de API de Atlassian para una cuenta de servicio del curso.
-4. En el entorno `Nexa-Curso`, crear las conexiones de **Jira** y **Confluence** con esa cuenta y compartirlas con los participantes (o indicar el procedimiento para que cada participante cree la suya sin exponer el token).
+1. Comprobar que cada participante abre Teams con la misma cuenta que usa en Copilot Studio.
+2. Verificar que las directivas de aplicaciones de Teams permiten recibir las solicitudes de revisión humana de los flujos.
 
-## 4. Registro de aplicación para la interfaz HTML
+## 4. Atlassian: Jira y Confluence
 
-1. En Microsoft Entra ID, **Registros de aplicaciones > Nuevo registro**: nombre `Nexa Tablero HTML`, cuentas de este directorio.
-2. En **Autenticación**, agregar la plataforma **Aplicación de página única (SPA)** con el URI de redirección `http://localhost:8080/`.
-3. En **Permisos de API**, agregar Microsoft Graph delegado `Sites.Read.All` y otorgar consentimiento de administrador.
-4. Entregar a los participantes el **Id. de aplicación (cliente)** y el **Id. de directorio (inquilino)**. No se crea ningún secreto de cliente.
+1. Confirmar que la red del aula permite registrarse en https://www.atlassian.com/try/cloud/signup.
+2. Informar a los participantes que crearán su propio sitio en la Práctica 1. Si ya tienen Jira y Confluence, pueden usarlos.
+3. No activar la prueba de Confluence con mucha anticipación: dura **14 días**.
+4. Confirmar que la cuenta puede crear tokens en https://id.atlassian.com/manage-profile/security/api-tokens. En cuentas administradas por una organización, esta opción puede estar bloqueada.
 
 # Configuración Base para los Laboratorios
 
-| Parámetro | Valor o convención | Observaciones |
-|---|---|---|
-| Entorno | `Nexa-Curso` | Seleccionarlo en Copilot Studio y Power Automate |
-| Sitio de SharePoint | `/sites/NexaOperaciones` | Compartido por todos los participantes |
-| Lista por participante | `Solicitudes_[INICIALES]` | Columnas: Title, Cliente, Prioridad, Estado, Origen, ClaveJira, Folio, Monto (número) |
-| Biblioteca por participante | `Entrada_[INICIALES]` | Documentos de la Práctica 2 |
-| Agente por participante | `Agente Operaciones Nexa [INICIALES]` | Creado con **Build with standard orchestration** |
-| Proyecto Jira / espacio Confluence | `SOP` / `NEXAOPS` | Compartidos |
-| Puerto de la interfaz HTML | `8080` | Debe coincidir con el URI de redirección |
+Nombres que usan las prácticas. El participante crea todos los elementos, salvo el sitio si se eligió la opción B.
 
-## Correcciones de coherencia
-
-| Punto a validar | Configuración unificada | Acción si difiere |
+| Elemento | Nombre | Se crea en |
 |---|---|---|
-| Activación automática con orquestación estándar | Se implementa con un agent flow con desencadenador de SharePoint (*Cuando se crea un elemento*) | Si el inquilino no permite ese desencadenador en agent flows, crear el mismo flujo como flujo de nube en Power Automate |
-| Acciones del conector Confluence | Listar páginas de un espacio y obtener el contenido de una página | Registrar el nombre exacto de las acciones disponibles y actualizar la Tarea 4 de la Práctica 1 |
-| Nombres de menús de Copilot Studio | Servicio en actualización continua | Validar la semana del curso y registrar cambios |
+| Sitio de SharePoint | `FondoHorizonte` o el asignado | Práctica 1, o antes con la opción B |
+| Biblioteca | `Gestión Documental` | Práctica 1 |
+| Carpetas | `01_Documentos_Entrantes`, `02_Aprobados_y_Contratos` y `03_Observados_Revision_Manual` | Práctica 1 |
+| Lista | `Seguimiento_Entregables` | Práctica 1 |
+| Espacio de Jira | `Fondo Horizonte`, clave `KAN` | Práctica 1 |
+| Página de Confluence | `Acuerdos de Nivel de Servicio (ANS) y Escalamiento de Bloqueos` | Práctica 1 |
+| Agente | `Agente Gobernanza y Entrega - Fondo Horizonte` | Práctica 1 |
+| Flujo de validación | `Validador OCR` | Práctica 2 |
+| Flujo de consulta | `Consultar Seguimiento Entregables` | Práctica 3 |
+
+> **Claves de Jira:** las prácticas identifican el ticket de la factura FAC-8921 como `KAN-2`. Jira numera los tickets en orden de creación y puede incluir ejemplos propios, así que la clave real puede ser otra. Cada participante debe anotar la suya y usarla en la lista `Seguimiento_Entregables`, en el flujo y en los mensajes al agente.
+
+## Materiales del repositorio
+
+| Práctica | Archivo | Uso |
+|---|---|---|
+| 1 | [CT-2026-014_Contrato_Servicios_Cloud_Soporte.docx](Capitulo01/recursos/CT-2026-014_Contrato_Servicios_Cloud_Soporte.docx) | Contrato que consulta el agente |
+| 1 | [ANX-SEG-2026-07_Anexo_Seguridad_BPO_Andes.docx](Capitulo01/recursos/ANX-SEG-2026-07_Anexo_Seguridad_BPO_Andes.docx) | Anexo de seguridad que consulta el agente |
+| 2 | [Factura Electrónica FAC-8921 (PDF)](https://github.com/Netec-Mx/COP_STDIO_AGENT_AUTO_LD-MSV-Priv-/tree/main/Capitulo02/recursos/documentos) | Factura que procesa el flujo |
+| 3 | [index.html](https://github.com/Netec-Mx/COP_STDIO_AGENT_AUTO_LD-MSV-Priv-/blob/main/Capitulo03/resources/index.html) | Interfaz de referencia para contrastar resultados |
 
 # Servicios Externos Requeridos
 
-| Servicio | URL o endpoint | Uso |
+| Servicio | URL | Uso |
 |---|---|---|
-| Copilot Studio | https://copilotstudio.microsoft.com | Agente y agent flows |
-| Power Automate | https://make.powerautomate.com | Revisión de flujos y ejecuciones |
-| SharePoint Online | https://[TENANT].sharepoint.com | Lista y biblioteca |
-| Jira Cloud | https://[SITIO].atlassian.net | Incidencias |
-| Confluence Cloud | https://[SITIO].atlassian.net/wiki | Procedimientos |
-| Microsoft Graph | https://graph.microsoft.com | Interfaz HTML |
-| Inicio de sesión de Microsoft | https://login.microsoftonline.com | MSAL |
-| CDN de MSAL | https://cdn.jsdelivr.net | Librería MSAL Browser 2.38.3 |
+| Copilot Studio | https://copilotstudio.microsoft.com | Agente y flujos |
+| Power Automate | https://make.powerautomate.com | Revisión de conexiones y ejecuciones |
+| SharePoint Online | https://[TENANT].sharepoint.com | Biblioteca y lista |
+| Microsoft Teams | https://teams.microsoft.com | Revisión humana |
+| Registro de Atlassian | https://www.atlassian.com/try/cloud/signup | Alta de Jira y Confluence |
+| Jira y Confluence Cloud | https://[SITIO].atlassian.net | Tickets y políticas |
+| Cuenta de Atlassian | https://id.atlassian.com | Token de API |
+| Inicio de sesión de Microsoft | https://login.microsoftonline.com | Autenticación |
+
+La red debe permitir tráfico HTTPS saliente (TCP 443) hacia estos servicios.
 
 # Validación del Entorno
 
+Realizar las pruebas con una cuenta de participante, en un equipo y una red equivalentes a los de la clase. Eliminar al terminar los elementos temporales.
+
 | ID | Componente | Procedimiento | Resultado esperado |
 |---|---|---|---|
-| V-01 | Copilot Studio | Crear un agente con **Otra forma de crear > Build with standard orchestration** | Agente creado con temas clásicos |
-| V-02 | Agent flow + SharePoint | Crear un agent flow con *Cuando se crea un elemento* en una lista de prueba | El flujo se ejecuta al crear un elemento |
-| V-03 | Jira | Ejecutar *Crear una incidencia nueva (V2)* en el proyecto `SOP` | Devuelve una clave `SOP-###` |
-| V-04 | Confluence | Listar las páginas del espacio `NEXAOPS` | Devuelve PRC-01, PRC-02 y PRC-03 |
-| V-05 | AI Builder | Reconocer texto de `OS-2026-0419_escaneado.pdf` | Devuelve las líneas con Folio, Cliente y Monto |
-| V-06 | Interfaz HTML | Abrir `http://localhost:8080/` con `config.js` completado e iniciar sesión | El tablero muestra los registros de una lista de prueba |
+| V-01 | Copilot Studio | Crear un agente temporal y enviarle un mensaje en **Probar** | El agente responde |
+| V-02 | SharePoint | Crear una biblioteca y una lista temporales con una columna de elección y una de moneda | Se crean sin errores de permisos |
+| V-03 | Conocimiento | Agregar una carpeta de SharePoint con un documento al agente temporal y preguntar por su contenido | Responde con datos del documento |
+| V-04 | Jira | Agregar la herramienta **Obtener lista de incidencias** y crear la conexión con token de API | Devuelve los tickets del sitio |
+| V-05 | Confluence | Agregar la herramienta **Obtener espacios** e iniciar sesión | Devuelve los espacios del sitio |
+| V-06 | Flujo con extracción | Crear un flujo temporal con **SharePoint - Get file content** y **Extract**, usando la factura del curso | Extrae el número de factura y el subtotal |
+| V-07 | Revisión humana | Agregar **Human review** con canal Teams, asignarla a la misma cuenta y ejecutar | La solicitud llega a Teams y el flujo continúa al responder |
+| V-08 | Publicación | Guardar y publicar el flujo temporal | Se publica sin avisos de licencia ni de capacidad |
 
-**Criterio de entorno listo:** V-01 a V-06 aprobadas con una cuenta de participante.
+**Criterio de entorno listo:** V-01 a V-08 aprobadas con una cuenta de participante.
 
 # Comandos de Verificación
 
-**Plataforma y terminal:** Windows, PowerShell.
+Comprobar la conectividad desde Windows PowerShell:
 
 ```powershell
-python --version
-python -m http.server 8080
+'copilotstudio.microsoft.com','make.powerautomate.com','teams.microsoft.com','login.microsoftonline.com','www.atlassian.com','id.atlassian.com' | ForEach-Object { Test-NetConnection $_ -Port 443 | Select-Object ComputerName, TcpTestSucceeded }
 ```
 
-**Resultado esperado:** versión de Python 3.10 o superior y el mensaje `Serving HTTP on :: port 8080`.
+**Resultado esperado:** `TcpTestSucceeded` es `True` en todos los servicios. Si la red usa un proxy, la prueba puede fallar aunque el navegador funcione; en ese caso, confirmar el acceso iniciando sesión en cada portal.
 
 # Troubleshooting
 
 | Síntoma | Causa probable | Corrección |
 |---|---|---|
-| No aparece *Build with standard orchestration* | Interfaz o política del entorno | Revisar la versión de Copilot Studio del inquilino y la configuración del entorno |
-| Error de licencia al usar Jira o Confluence | Conector premium sin licencia | Asignar la licencia que permita conectores premium |
-| AI Builder sin créditos | Capacidad no asignada al entorno | Asignar capacidad en el centro de administración de Power Platform |
-| `AADSTS50011` en la interfaz HTML | URI de redirección no registrado | Registrar `http://localhost:8080/` como SPA |
-| `AADSTS65001` | Falta consentimiento | Otorgar consentimiento de administrador a `Sites.Read.All` |
+| No aparecen **Extract** o **Human review** | El entorno o la experiencia de Copilot Studio no incluye esos bloques | Probar con otro entorno del inquilino y consultar al administrador de Power Platform antes del curso |
+| Las ejecuciones del flujo se bloquean | El entorno no tiene Copilot Credits disponibles | Asignar créditos en el centro de administración de Power Platform |
+| Error de licencia al usar Jira | Es un conector premium | Asignar una licencia que permita conectores premium |
+| La conexión de Jira falla | Correo, token o URL incorrectos | Usar el correo de Atlassian, el token vigente y la URL `https://[SITIO].atlassian.net` |
+| Un conector aparece bloqueado | Directiva de datos (DLP) | Solicitar al administrador que revise la directiva del entorno |
+| El agente no encuentra documentos de SharePoint | Falta permiso de lectura o está activa la búsqueda restringida de SharePoint | Verificar los permisos del participante y la configuración del inquilino |
+| La aprobación no llega a Teams | Cuenta distinta o directiva de aplicaciones de Teams | Usar la misma cuenta en ambos servicios y revisar la directiva |
+| Confluence deja de estar disponible | Terminó la prueba de 14 días | Activar un plan o usar otro sitio de Atlassian |
 
 # Checklist Final
 
-- [ ] Entorno `Nexa-Curso` con Dataverse, AI Builder y participantes con rol Environment Maker.
-- [ ] *Build with standard orchestration* disponible para los participantes.
-- [ ] Sitio `NexaOperaciones` con participantes como miembros.
-- [ ] Proyecto Jira `SOP` y espacio Confluence `NEXAOPS` con las tres páginas.
-- [ ] Conexiones de Jira y Confluence disponibles en el entorno.
-- [ ] Registro de aplicación SPA con `Sites.Read.All` consentido; Id. de cliente e inquilino entregados.
-- [ ] Python 3 o Visual Studio Code con Live Server en los equipos.
-- [ ] Validaciones V-01 a V-06 completadas.
+- [ ] Cada participante inicia sesión en Copilot Studio, SharePoint y Teams con la misma cuenta.
+- [ ] El entorno tiene Dataverse, Copilot Credits y participantes con rol Environment Maker.
+- [ ] La licencia permite conectores premium y publicar flujos de trabajo.
+- [ ] Los bloques **Extract** y **Human review** están disponibles.
+- [ ] Las directivas de datos permiten usar juntos SharePoint, Jira, Confluence y Teams.
+- [ ] Cada participante puede crear un sitio de SharePoint o ya es propietario de uno.
+- [ ] Cada participante puede registrarse en Atlassian y crear un token de API.
+- [ ] Los materiales de las tres prácticas se pueden descargar.
+- [ ] Validaciones V-01 a V-08 completadas y elementos temporales eliminados.
+
+# Al terminar el curso
+
+1. Revocar el token de API en https://id.atlassian.com/manage-profile/security/api-tokens y borrar la copia guardada en el editor de texto.
+2. Eliminar las conexiones de Jira y Confluence creadas para el curso.
+3. Cancelar la prueba de Confluence si no se seguirá usando.
 
 # Resumen
 
-Cada participante trabaja en el entorno `Nexa-Curso` con su propia lista, biblioteca y agente sobre el sitio compartido `NexaOperaciones`, usa las conexiones de Jira y Confluence del curso y ejecuta la interfaz HTML en `http://localhost:8080/` con inicio de sesión delegado.
+Cada participante usa su propia cuenta de Microsoft 365, su sitio de SharePoint y su sitio de Atlassian. Con ellos construye el agente de Fondo Horizonte (Práctica 1, 90 min), el flujo que valida facturas con OCR y revisión humana (Práctica 2, 90 min) y la vista HTML de los datos de SharePoint (Práctica 3, 60 min). Cada práctica usa lo creado en la anterior.
 
 ## Registro de validación
 
@@ -185,10 +212,10 @@ Cada participante trabaja en el entorno `Nexa-Curso` con su propia lista, biblio
 
 | Documento | URL |
 |---|---|
-| Microsoft Copilot Studio | https://learn.microsoft.com/es-es/microsoft-copilot-studio/ |
-| Agent flows | https://learn.microsoft.com/es-es/microsoft-copilot-studio/flows-overview |
-| AI Builder: reconocimiento de texto | https://learn.microsoft.com/es-es/ai-builder/prebuilt-text-recognizer |
-| Conector de Jira | https://learn.microsoft.com/es-es/connectors/jira/ |
-| Conector de Confluence | https://learn.microsoft.com/es-es/connectors/confluence/ |
-| Registro de aplicaciones SPA | https://learn.microsoft.com/es-es/entra/identity-platform/scenario-spa-app-registration |
-| Microsoft Graph: elementos de lista | https://learn.microsoft.com/es-es/graph/api/listitem-list |
+| Flujos de trabajo de Copilot Studio | https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview |
+| Bloque Extract | https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/extract-node-workflow |
+| Revisión humana en flujos de trabajo | https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/workflows-human-in-the-loop |
+| Consumo de Copilot Credits | https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management |
+| SharePoint como fuente de conocimiento | https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint |
+| Conector de Jira | https://learn.microsoft.com/en-us/connectors/jira/ |
+| Conector de Confluence | https://learn.microsoft.com/en-us/connectors/confluence/ |
